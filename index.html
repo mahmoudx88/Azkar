@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أذكار وأدعية</title>
+<meta name="description" content="أذكار الصباح والمساء وأذكار بعد الصلاة وأدعية من القرآن والسنة، مع عدّاد للتكرار. يعمل بدون إنترنت.">
+<meta name="theme-color" content="#0f5c4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:"AdhkarAmiri";src:url("amiri.ttf") format("truetype");font-display:swap}
+:root{--bg:#f6f3ea;--card:#fff;--ink:#1d2b27;--mut:#5d6b66;--pri:#0f5c4a;--pri2:#0b4638;--acc:#b8892b;--line:#e4dfd0;--done:#e6f2ec;--fs:1.55rem}
+body.dark{--bg:#10181a;--card:#182326;--ink:#e8efe9;--mut:#9fb0a9;--pri:#2c9a7c;--pri2:#1f7a62;--acc:#d6a844;--line:#26363a;--done:#16302a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"AdhkarAmiri","Noto Naskh Arabic","Traditional Arabic",serif;line-height:1.9;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:var(--pri);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;align-items:center;gap:8px}
+header h1{font-size:1.25rem;margin:0;flex:1;font-weight:700}
+.ib{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;min-width:42px;height:42px;font-size:1.05rem}
+.ib:active{background:rgba(255,255,255,.3)}
+main{max-width:720px;margin:0 auto;padding:14px 14px 90px}
+.home{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 10px;text-align:center;color:var(--ink);font-size:1.15rem;display:block;text-decoration:none}
+.tile:active{transform:scale(.98)}
+.tile .ic{font-size:2.2rem;display:block}
+.tile small{display:block;color:var(--mut);font-size:.85rem;line-height:1.5;margin-top:4px}
+.wide{grid-column:1/-1}
+.hello{text-align:center;color:var(--mut);margin:6px 0 16px;font-size:1.05rem}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 14px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.sh h2{margin:0;font-size:1.3rem;flex:1}
+.sub{color:var(--mut);font-size:.9rem;margin:0 0 6px}
+.gt{margin:20px 0 8px;font-size:1.1rem;color:var(--pri);border-bottom:2px solid var(--line);padding-bottom:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px;margin:0 0 12px}
+.card.done{background:var(--done)}
+.ct{color:var(--acc);font-size:.95rem;margin:0 0 4px}
+.tx{font-size:var(--fs);line-height:2.2;margin:0;text-align:justify;text-justify:inter-word;word-break:normal;overflow-wrap:anywhere}
+.ev{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:calc(var(--fs) * .85);line-height:2.1;border-right:4px solid var(--acc)}
+.hint{color:var(--mut);font-size:.9rem;margin:6px 0 0}
+.row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.cnt{flex:0 0 auto;min-width:84px;height:54px;border-radius:27px;border:0;background:var(--pri);color:#fff;font-size:1.25rem;padding:0 16px;display:flex;align-items:center;justify-content:center;gap:6px}
+.cnt:active{background:var(--pri2)}
+.cnt.fin{background:var(--acc)}
+.rf{margin-inline-start:auto;background:none;border:1px solid var(--line);border-radius:10px;color:var(--mut);padding:4px 12px;font-size:.9rem}
+.rr{margin:8px 0 0;font-size:.85rem;color:var(--mut);line-height:1.8;direction:rtl;unicode-bidi:plaintext;display:none;border-top:1px dashed var(--line);padding-top:8px}
+.rr.open{display:block}
+.rr b{color:var(--ink)}
+.link{background:none;border:1px solid var(--line);color:var(--pri);border-radius:10px;padding:6px 12px;font-size:.95rem}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:20}
+.sheet.open{display:flex}
+.sheet div{background:var(--card);color:var(--ink);width:100%;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px 28px;max-width:720px;margin:0 auto}
+.sheet h3{margin:0 0 6px}
+.sheet p,.sheet li{font-size:1rem;color:var(--ink)}
+.sheet button.x{margin-top:10px;width:100%;height:46px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-size:1.05rem}
+.foot{text-align:center;color:var(--mut);font-size:.8rem;margin-top:24px;line-height:1.7}
+#inst{display:none}
+</style>
+</head>
+<body>
+<header>
+  <button class="ib" id="back" aria-label="رجوع" style="display:none">→</button>
+  <h1 id="ttl">أذكار وأدعية</h1>
+  <button class="ib" id="fm" aria-label="تصغير الخط">أ−</button>
+  <button class="ib" id="fp" aria-label="تكبير الخط">أ+</button>
+  <button class="ib" id="th" aria-label="الوضع الليلي">🌙</button>
+</header>
+<main id="app"></main>
+
+<div class="sheet" id="about"><div>
+  <h3>عن التطبيق</h3>
+  <p>النصوص مأخوذة من كتاب «حصن المسلم من أذكار الكتاب والسنة» للشيخ سعيد بن علي بن وهف القحطاني، ومن القرآن الكريم (رواية حفص). تحت كل ذكر زر «المصدر» يعرض الباب والتخريج كما ورد في الكتاب.</p>
+  <p>التطبيق يعمل بدون إنترنت بعد أول فتح. التقدم في العدّاد يُحفظ على جهازك فقط ويبدأ من جديد كل يوم.</p>
+  <p>لقياس عدد الزوار يستخدم التطبيق إحصاءات Google Analytics بدون جمع اسمك أو أي بيانات شخصية، ولا يجمع أي نص تكتبه.</p>
+  <p>لا يغني هذا التطبيق عن مراجعة الكتب الأصلية. إن وجدت خطأً في نص أو عدد فنرجو إبلاغنا.</p>
+  <button class="x" id="aboutx">إغلاق</button>
+</div></div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+/* معرّف Google Analytics يُضبط في ملف config.js */
+
+(function(){
+var D = window.ADHKAR_DATA, app = document.getElementById('app'), ttl = document.getElementById('ttl'), back = document.getElementById('back');
+var N = function(n){ return Number(n).toLocaleString('ar-EG'); };
+var LS = window.localStorage;
+function today(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function load(k,def){ try{ var v=JSON.parse(LS.getItem(k)); return v==null?def:v; }catch(e){ return def; } }
+function save(k,v){ try{ LS.setItem(k,JSON.stringify(v)); }catch(e){} }
+var prog = load('adhkar-prog',{day:today(),c:{}});
+if(prog.day!==today()) prog={day:today(),c:{}};
+var fs = load('adhkar-fs',1.55), dark = load('adhkar-dark',null);
+if(dark===null) dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+function applyPrefs(){ document.documentElement.style.setProperty('--fs',fs+'rem'); document.body.classList.toggle('dark',!!dark); document.getElementById('th').textContent = dark?'☀️':'🌙'; var m=document.querySelector('meta[name=theme-color]'); if(m) m.content = dark?'#0b3d31':'#0f5c4a'; }
+document.getElementById('fp').onclick=function(){ fs=Math.min(2.6,fs+.15); save('adhkar-fs',fs); applyPrefs(); };
+document.getElementById('fm').onclick=function(){ fs=Math.max(1.1,fs-.15); save('adhkar-fs',fs); applyPrefs(); };
+document.getElementById('th').onclick=function(){ dark=!dark; save('adhkar-dark',dark); applyPrefs(); };
+applyPrefs();
+function el(t,c,h){ var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.textContent=h; return e; }
+function secById(id){ for(var i=0;i<D.sections.length;i++) if(D.sections[i].id===id) return D.sections[i]; return null; }
+function itemsOf(s){ if(s.items) return s.items; var a=[]; s.groups.forEach(function(g){ a=a.concat(g.items); }); return a; }
+function visible(s,it){ if(!it.when) return true; return it.when===s.id || (it.when==='morning'&&s.id==='morning') || (it.when==='evening'&&s.id==='evening'); }
+function key(s,it){ return s.id+':'+it.id; }
+
+function home(){
+  ttl.textContent='أذكار وأدعية'; back.style.display='none'; document.title='أذكار وأدعية'; app.innerHTML='';
+  app.appendChild(el('p','hello','«أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»'));
+  var g=el('div','home');
+  D.sections.forEach(function(s){
+    var a=el('a','tile'); a.href='#'+s.id;
+    a.appendChild(el('span','ic',s.icon)); a.appendChild(document.createTextNode(s.title));
+    a.appendChild(el('small','',s.sub||'')); g.appendChild(a);
+  });
+  var ab=el('button','tile wide','ℹ️ عن التطبيق والمصادر'); ab.onclick=function(){ document.getElementById('about').classList.add('open'); };
+  g.appendChild(ab);
+  var ins=el('button','tile wide','📲 تثبيت التطبيق على الشاشة الرئيسية'); ins.id='inst'; ins.onclick=doInstall; g.appendChild(ins);
+  app.appendChild(g);
+  app.appendChild(el('p','foot','المصادر: حصن المسلم للقحطاني · القرآن الكريم'));
+  showInstall();
+}
+
+function section(id){
+  var s=secById(id); if(!s){ location.hash=''; return; }
+  ttl.textContent=s.title; back.style.display=''; document.title=s.title+' | أذكار وأدعية'; app.innerHTML='';
+  window.scrollTo(0,0);
+  var head=el('div','sh'); head.appendChild(el('h2','',s.icon+' '+s.title));
+  var rs=el('button','link','إعادة العدّ'); head.appendChild(rs); app.appendChild(head);
+  app.appendChild(el('p','sub',s.sub||''));
+  var bar=el('div','bar'), fill=el('i'); bar.appendChild(fill); app.appendChild(bar);
+  var cards=[];
+  function update(){
+    var tot=0,done=0; cards.forEach(function(c){ var n=prog.c[key(s,c.it)]||0; tot+=c.it.count; done+=Math.min(n,c.it.count); c.sync(n); });
+    fill.style.width=(tot?Math.round(done*100/tot):0)+'%';
+  }
+  function card(it,parent){
+    var c=el('div','card');
+    if(it.title) c.appendChild(el('p','ct',it.title));
+    c.appendChild(el('p','tx',it.text));
+    if(s.id==='evening' && it.eve){ var ev=el('p','ev',it.eve); c.appendChild(ev); }
+    if(it.hint) c.appendChild(el('p','hint',it.hint));
+    var row=el('div','row'), b=el('button','cnt'); row.appendChild(b);
+    var rf=el('button','rf','المصدر'); row.appendChild(rf); c.appendChild(row);
+    var rr=el('div','rr'); var t1=el('div'); t1.innerHTML=''; var b1=el('b','', 'المصدر: '); t1.appendChild(b1); t1.appendChild(document.createTextNode(it.ref));
+    rr.appendChild(t1);
+    if(it.takhrij){ var t2=el('div'); t2.style.marginTop='4px'; t2.appendChild(el('b','','التخريج: ')); t2.appendChild(document.createTextNode(it.takhrij)); rr.appendChild(t2); }
+    c.appendChild(rr);
+    rf.onclick=function(){ rr.classList.toggle('open'); };
+    var k=key(s,it);
+    b.onclick=function(){
+      var n=prog.c[k]||0;
+      if(it.count===1){ n = n>=1?0:1; } else { n = n>=it.count ? 0 : n+1; }
+      prog.c[k]=n; save('adhkar-prog',prog);
+      if(navigator.vibrate){ navigator.vibrate(n===it.count?[40,40,40]:15); }
+      update();
+    };
+    cards.push({it:it,sync:function(n){
+      var fin=n>=it.count; c.classList.toggle('done',fin); b.classList.toggle('fin',fin);
+      if(it.count===1) b.textContent = fin?'✓ تم':'اضغط عند الانتهاء';
+      else b.textContent = fin?('✓ '+N(it.count)+' / '+N(it.count)):(N(n)+' / '+N(it.count));
+    }});
+    parent.appendChild(c);
+  }
+  if(s.groups){
+    s.groups.forEach(function(g){ app.appendChild(el('h3','gt',g.title)); var box=el('div'); app.appendChild(box); g.items.forEach(function(it){ if(visible(s,it)) card(it,box); }); });
+  } else {
+    var box=el('div'); app.appendChild(box); s.items.forEach(function(it){ if(visible(s,it)) card(it,box); });
+  }
+  rs.onclick=function(){ if(!confirm('إعادة العدّ لهذا القسم من البداية؟')) return; cards.forEach(function(c){ delete prog.c[key(s,c.it)]; }); save('adhkar-prog',prog); update(); };
+  update();
+  app.appendChild(el('p','foot','تقبّل الله منا ومنكم'));
+}
+
+function route(){ var h=(location.hash||'').replace('#',''); if(h) section(h); else home(); }
+window.addEventListener('hashchange',route);
+back.onclick=function(){ if(history.length>1 && location.hash) history.back(); else location.hash=''; };
+document.getElementById('aboutx').onclick=function(){ document.getElementById('about').classList.remove('open'); };
+document.getElementById('about').onclick=function(e){ if(e.target.id==='about') e.target.classList.remove('open'); };
+
+/* التثبيت */
+var dp=null;
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); dp=e; showInstall(); });
+function showInstall(){ var b=document.getElementById('inst'); if(b && dp) b.style.display='block'; }
+function doInstall(){ if(!dp) return; dp.prompt(); dp.userChoice.then(function(){ dp=null; var b=document.getElementById('inst'); if(b) b.style.display='none'; }); }
+window.addEventListener('appinstalled',function(){ track('pwa_install'); });
+
+/* الإحصاءات (Google Analytics 4) */
+function track(name,params){ if(window.gtag) try{ window.gtag('event',name,params||{}); }catch(e){} }
+if(typeof GA_MEASUREMENT_ID!=='undefined' && /^G-[A-Z0-9]{6,}$/.test(GA_MEASUREMENT_ID) && GA_MEASUREMENT_ID!=='G-XXXXXXXXXX' && navigator.onLine){
+  window.dataLayer=window.dataLayer||[]; window.gtag=function(){ window.dataLayer.push(arguments); };
+  var gs=document.createElement('script'); gs.async=true; gs.src='https://www.googletagmanager.com/gtag/js?id='+GA_MEASUREMENT_ID; document.head.appendChild(gs);
+  window.gtag('js',new Date());
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone===true;
+  window.gtag('config',GA_MEASUREMENT_ID,{ app_mode: standalone?'installed':'browser' });
+}
+
+if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+route();
+})();
+</script>
+</body>
+</html>
