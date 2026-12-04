@@ -58,6 +58,15 @@ main{max-width:720px;margin:0 auto;padding:14px 14px 90px}
 .sheet button.x{margin-top:10px;width:100%;height:46px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-size:1.05rem}
 .foot{text-align:center;color:var(--mut);font-size:.8rem;margin-top:24px;line-height:1.7}
 #inst{display:none}
+.tsb{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:6px}
+.pre{display:flex;gap:10px}
+.pre button{min-width:70px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.1rem}
+.pre button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.big{width:min(72vw,300px);height:min(72vw,300px);border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:4.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.18);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.big:active{background:var(--pri2);transform:scale(.98)}
+.big small{font-size:1.1rem;opacity:.85;line-height:1.4}
+.big.fin{background:var(--acc)}
+.rounds{color:var(--mut);font-size:1rem}
 </style>
 </head>
 <body>
@@ -115,6 +124,7 @@ function home(){
     a.appendChild(el('span','ic',s.icon)); a.appendChild(document.createTextNode(s.title));
     a.appendChild(el('small','',s.sub||'')); g.appendChild(a);
   });
+  var tb=el('a','tile wide'); tb.href='#tasbih'; tb.appendChild(el('span','ic','📿')); tb.appendChild(document.createTextNode('المسبحة')); tb.appendChild(el('small','','عدّاد تسبيح حر: ٣٣ أو ٩٩ أو ١٠٠')); g.appendChild(tb);
   var ab=el('button','tile wide','ℹ️ عن التطبيق والمصادر'); ab.onclick=function(){ document.getElementById('about').classList.add('open'); };
   g.appendChild(ab);
   var ins=el('button','tile wide','📲 تثبيت التطبيق على الشاشة الرئيسية'); ins.id='inst'; ins.onclick=doInstall; g.appendChild(ins);
@@ -174,7 +184,35 @@ function section(id){
   app.appendChild(el('p','foot','تقبّل الله منا ومنكم'));
 }
 
-function route(){ var h=(location.hash||'').replace('#',''); if(h) section(h); else home(); }
+function tasbih(){
+  ttl.textContent='المسبحة'; back.style.display=''; document.title='المسبحة | أذكار وأدعية'; app.innerHTML=''; window.scrollTo(0,0);
+  var st=load('adhkar-tasbih',{goal:33,count:0,rounds:0});
+  if([33,99,100].indexOf(st.goal)<0) st.goal=33;
+  var box=el('div','tsb'); app.appendChild(box);
+  var pre=el('div','pre'), pb={};
+  [33,99,100].forEach(function(g){ var b=el('button','',N(g)); b.onclick=function(){ st.goal=g; st.count=0; st.rounds=0; save('adhkar-tasbih',st); draw(); }; pb[g]=b; pre.appendChild(b); });
+  box.appendChild(pre);
+  var big=el('button','big'); box.appendChild(big);
+  var rd=el('div','rounds'); box.appendChild(rd);
+  var rs=el('button','link','تصفير العدّاد'); box.appendChild(rs);
+  function draw(){
+    [33,99,100].forEach(function(g){ pb[g].classList.toggle('on',st.goal===g); });
+    big.innerHTML=''; big.appendChild(document.createTextNode(N(st.count))); big.appendChild(el('small','','من '+N(st.goal)));
+    big.classList.toggle('fin',st.count>=st.goal);
+    rd.textContent = st.rounds>0 ? ('عدد الدورات المكتملة: '+N(st.rounds)) : 'اضغط الدائرة للعدّ';
+  }
+  big.onclick=function(){
+    if(st.count>=st.goal){ st.count=0; }
+    st.count++;
+    if(st.count>=st.goal){ st.rounds++; if(navigator.vibrate) navigator.vibrate([60,50,60,50,120]); }
+    else if(navigator.vibrate) navigator.vibrate(12);
+    save('adhkar-tasbih',st); draw();
+  };
+  rs.onclick=function(){ if(!confirm('تصفير العدّاد والدورات؟')) return; st.count=0; st.rounds=0; save('adhkar-tasbih',st); draw(); };
+  draw();
+}
+
+function route(){ var h=(location.hash||'').replace('#',''); if(h==='tasbih') tasbih(); else if(h) section(h); else home(); }
 window.addEventListener('hashchange',route);
 back.onclick=function(){ if(history.length>1 && location.hash) history.back(); else location.hash=''; };
 document.getElementById('aboutx').onclick=function(){ document.getElementById('about').classList.remove('open'); };
