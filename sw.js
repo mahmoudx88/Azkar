@@ -1,6 +1,6 @@
 /* Service worker: يخزّن ملفات التطبيق ليعمل بدون إنترنت.
    عند تعديل أي ملف غيّر رقم النسخة أدناه حتى يصل التحديث للمستخدمين. */
-var VERSION = 'adhkar-v12';
+var VERSION = 'adhkar-v13';
 var FILES = ['./', 'index.html', 'data.js', 'config.js', 'amiri.ttf', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'salawat.mp3',
              'quran/surahs.json', 'quran/quran-uthmani.json'];
 
